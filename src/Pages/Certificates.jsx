@@ -11,6 +11,26 @@ export default function Certificates() {
 
   const certificatesData = [
     {
+      id: 'srdt-mern-internship',
+      title: 'Full Stack Development - MERN (Summer Internship)',
+      issuer: 'Shri Ramswaroop Digital Technologies Pvt. Ltd. (SRDT)',
+      category: 'Summer Internship Training',
+      date: 'July 2 – 13, 2026',
+      credentialId: 'SRDT/FSD/2026/099',
+      signatory: 'HR, SRDT Pvt. Ltd. & Prof. (Dr.) Bhavesh Kr. Chauhan (Director, SRMCEM)',
+      description:
+        'Awarded Certificate of Appreciation for completing the Summer Internship Training Program on Full Stack Development - MERN conducted by Shri Ramswaroop Digital Technologies Pvt. Ltd. (SRDT Training & Development Division) from 2nd July 2026 to 13th July 2026.',
+      competencies: [
+        'MERN Stack',
+        'MongoDB',
+        'Express.js',
+        'React',
+        'Node.js'
+      ],
+      imageUrl: '/certificates/srdt-mern-summer-internship.webp',
+      pdfUrl: '/certificates/srdt-mern-summer-internship.pdf'
+    },
+    {
       id: 'hp-life-ai',
       title: 'AI for Beginners',
       issuer: 'HP LIFE | HP Foundation',
@@ -185,7 +205,7 @@ export default function Certificates() {
             Certified Competencies &amp; <span className="text-gradient">Verified Accreditations</span>
           </h1>
           <p className="cert-header-desc">
-            Verified certifications and participation credentials across Artificial Intelligence, Full Stack Web Development, Python &amp; Data Structures, and National Engineering Hackathons.
+            Verified certifications, summer internship training, and participation credentials across MERN Full Stack Development, Artificial Intelligence, Python &amp; Data Structures, and National Engineering Hackathons.
           </p>
         </div>
 

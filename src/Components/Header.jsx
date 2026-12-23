@@ -19,7 +19,14 @@ export default function Header() {
       gsap.fromTo(
         headerRef.current,
         { y: -30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.1 }
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          delay: 0.1,
+          clearProps: 'transform'
+        }
       )
     },
     { scope: headerRef }
@@ -116,8 +123,9 @@ export default function Header() {
   }
 
   return (
-    <header ref={headerRef} className="cinematic-header">
-      <nav className="cinematic-nav" aria-label="Main Navigation">
+    <>
+      <header ref={headerRef} className={`cinematic-header ${isMobileMenuOpen ? 'menu-open' : ''}`}>
+        <nav className="cinematic-nav" aria-label="Main Navigation">
         {/* Brand / Monogram */}
         <NavLink
           to="/"
@@ -185,8 +193,9 @@ export default function Header() {
           <span className="hamburger-bar bar-3" />
         </button>
       </nav>
+      </header>
 
-      {/* Mobile Glassmorphic Fullscreen / Dropdown Overlay */}
+      {/* Mobile Fullscreen Navigation Overlay (sibling to header so transforms never trap position: fixed) */}
       <div
         className={`nav-mobile-overlay ${isMobileMenuOpen ? 'open' : ''}`}
         aria-hidden={!isMobileMenuOpen}
@@ -206,6 +215,7 @@ export default function Header() {
                     onClick={(e) => handleNavClick(e, item)}
                     className={`nav-mobile-link ${active ? 'active' : ''}`}
                     role="menuitem"
+                    tabIndex={isMobileMenuOpen ? 0 : -1}
                   >
                     <span className="nav-mobile-num">0{index + 1}.</span>
                     <span className="nav-mobile-text">{item.label}</span>
@@ -221,6 +231,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   )
 }
